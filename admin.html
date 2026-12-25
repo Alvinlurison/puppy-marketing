@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Manage puppies</title><link rel="stylesheet" href="styles.css"></head><body><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Manage puppies</title><link rel="manifest" href="admin.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#c2451f"><link rel="stylesheet" href="styles.css"></head><body><main>
 <h1>Manage puppies</h1><p>Make changes, tap <b>Download puppies.json</b>, then upload that file to GitHub. Customers see nothing until you upload.</p><button class="p" id="dl">Download puppies.json</button><p id="stats"></p>
 <form id="f"><input name="name" placeholder="Name" required><input name="breed" placeholder="Breed" required><input name="price" type="number" min="0" placeholder="Price GH₵" required><label>Date of birth <input name="dob" type="date" required></label><select name="gender"><option>Male</option><option>Female</option></select><textarea name="description" placeholder="Description" required></textarea><input name="vaccination" placeholder="Vaccination (only what you can prove)"><input name="health" placeholder="Health information"><input name="parents" placeholder="Parent breeds"><input name="location" placeholder="Location" required><input name="seller" placeholder="Seller" required><label>Photos <input id="ph" type="file" accept="image/*" multiple></label><button class="p">Save puppy</button></form><div id="rows"></div></main>
 <script src="app.js"></script><script>
@@ -9,10 +9,10 @@ const keep=()=>{save("draft",PUPPIES);draw()};
 const shrink=async file=>{const b=await createImageBitmap(file),c=document.createElement("canvas"),k=Math.min(1,800/b.width);c.width=b.width*k;c.height=b.height*k;c.getContext("2d").drawImage(b,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)};
 fetch("puppies.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{const x=load("draft");PUPPIES=x.length?x:d;draw()});
 F.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(F));if(weeks(v.dob)<8)return alert("Puppies must be at least 8 weeks old to be listed.");
-const imgs=await Promise.all([...$("#ph").files].map(shrink)),old=find(edit);if(!imgs.length&&!old)return alert("Add at least one photo.");
+const imgs=await Promise.all([...$("#ph").files].map(shrink)).catch(()=>null),old=find(edit);if(!imgs)return alert("A photo could not be read. Try a JPG or PNG photo or a screenshot of it.");if(!imgs.length&&!old)return alert("Add at least one photo.");
 const p={...old,...v,price:+v.price,id:old?old.id:"P"+Date.now(),status:old?old.status:"Available",added:old?old.added:new Date().toISOString(),images:imgs.length?imgs:old.images};
-old?PUPPIES[PUPPIES.indexOf(old)]=p:PUPPIES.unshift(p);edit=null;F.reset();keep()};
+old?PUPPIES[PUPPIES.indexOf(old)]=p:PUPPIES.unshift(p);edit=null;F.reset();keep();alert("Saved. Now tap Download puppies.json and upload it to GitHub.")};
 $("#rows").onchange=e=>{find(e.target.dataset.st).status=e.target.value;keep()};
 $("#rows").onclick=e=>{const d=e.target.dataset;if(d.del&&confirm("Delete this listing?")){PUPPIES=PUPPIES.filter(p=>p.id!==d.del);keep()}if(d.ed){edit=d.ed;const p=find(edit);[...F.elements].forEach(i=>{if(i.name)i.value=p[i.name]??""});F.scrollIntoView()}};
 $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(PUPPIES)],{type:"application/json"}));a.download="puppies.json";a.click()};
-</script></body></html>
+</script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>

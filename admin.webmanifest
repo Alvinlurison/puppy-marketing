@@ -1,0 +1,1 @@
+{"id": "./admin.html", "name": "Manage Puppies", "short_name": "Manage", "start_url": "./admin.html", "scope": "./admin.html", "display": "standalone", "background_color": "#fffdfb", "theme_color": "#c2451f", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
