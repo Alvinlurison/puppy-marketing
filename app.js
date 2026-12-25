@@ -1,5 +1,5 @@
 // EDIT YOUR BUSINESS DETAILS HERE
-const STORE_CONFIG={name:"Paws Ghana",logo:"🐾",phone:"+233 00 000 0000",whatsapp:"233000000000",email:"hello@example.com",location:"Accra, Ghana",currency:"GH₵",hours:"Mon–Sat, 8am–6pm",social:{Instagram:"#",Facebook:"#"},delivery:"Pickup is free. Delivery fee is confirmed by phone.",deliveryFee:0};
+const STORE_CONFIG={name:"Paws Ghana",logo:"🐾",phone:"+233207292306",whatsapp:"233549573847",email:"kinghavaganster123@gmail.com",location:"Akosombo, Ghana",currency:"GH₵",hours:"Mon–Sat, 8am–6pm",social:{Instagram:"#",Facebook:"#"},delivery:"Pickup is free. Delivery fee is confirmed by phone.",deliveryFee:0};
 const $=s=>document.querySelector(s),C=STORE_CONFIG;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const money=n=>C.currency+" "+Number(n).toLocaleString();
